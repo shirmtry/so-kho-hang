@@ -58,3 +58,10 @@ footer a{color:var(--accent)}
 
 /* css riêng của tool */
 .low{color:#b91c1c;font-weight:700}
+
+.card, .field, .list-item > *{min-width:0}
+.card{overflow-wrap:anywhere}
+
+.toast.show{animation:toast-hide .25s 2.2s forwards}
+@keyframes toast-hide{to{opacity:0;transform:translate(-50%,20px)}}
+@media print{.toast{display:none}}

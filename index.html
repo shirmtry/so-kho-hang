@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Quan ly kho hang don gian: nhap so luong, gia nhap, canh bao sap het, tinh gia tri ton kho" />
     <title>So Kho Hang Nho — Công cụ online miễn phí, riêng tư</title>
+    <link data-trunk rel="css" href="src/style.css" />
+    <link data-trunk rel="rust" data-wasm-opt="0" />
   </head>
   <body>
+    <noscript>Hãy bật JavaScript để trình duyệt nạp WebAssembly.</noscript>
     <div class="app">
       <header class="hero">
         <div class="hero-badge">📦</div>
@@ -14,14 +17,15 @@
         <p class="hero-sub">Biết ngay món nào sắp hết, còn bao nhiêu, đáng bao nhiêu tiền — tất cả nằm gọn trong tab trình duyệt.</p>
         <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
       </header>
-      <main>
+      <main id="app">
+      <p class="card no-print" id="storage-warning" role="alert" hidden></p>
       <section class="card no-print">
         <h2>Thêm mặt hàng</h2>
         <div class="grid grid-2">
-          <div class="field"><label>Tên hàng</label><input id="name" placeholder="VD: Nồi chiên không dầu"></div>
-          <div class="field"><label>Số lượng</label><input type="number" id="qty" value="1" min="0"></div>
-          <div class="field"><label>Giá nhập (đ)</label><input type="number" id="cost" value="0" min="0" inputmode="numeric"></div>
-          <div class="field"><label>Mức tối thiểu (cảnh báo sắp hết)</label><input type="number" id="min" value="3" min="0"></div>
+          <div class="field"><label for="name">Tên hàng</label><input id="name" placeholder="VD: Nồi chiên không dầu"></div>
+          <div class="field"><label for="qty">Số lượng</label><input type="number" id="qty" value="1" min="0"></div>
+          <div class="field"><label for="cost">Giá nhập (đ)</label><input type="number" id="cost" value="0" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="min">Mức tối thiểu (cảnh báo sắp hết)</label><input type="number" id="min" value="3" min="0"></div>
         </div>
         <button class="btn primary" id="btn-add">➕ Thêm vào kho</button>
       </section>
@@ -44,6 +48,5 @@
       </footer>
     </div>
     <div id="toast" class="toast" role="status"></div>
-    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
